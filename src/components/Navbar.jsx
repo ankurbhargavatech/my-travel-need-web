@@ -202,7 +202,10 @@ const Navbar = () => {
           </button>
         </div>
         <div className="px-4 pb-4">
-          <Authenticator />
+          <Authenticator
+            loginMechanisms={[ "email"]}
+            signUpAttributes={["email", "phone_number"]}
+          />
         </div>
       </dialog>
     </header>

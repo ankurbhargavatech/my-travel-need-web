@@ -21,7 +21,8 @@ Amplify.configure({
       userPoolId,
       userPoolClientId,
       loginWith: {
-        email: true, // Set to phone: true if using phone numbers
+        username: true,
+        email: true,
       }
     }
   }
