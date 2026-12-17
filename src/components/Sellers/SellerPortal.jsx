@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { fetchAuthSession } from "aws-amplify/auth";
 
 const SUBSCRIPTION_KEY = "wheels-deal-seller-subscription";
 const CARS_KEY = "wheels-deal-seller-cars";
@@ -129,9 +130,19 @@ const SellerPortal = () => {
     setPaymentError("");
 
     try {
+      const session = await fetchAuthSession();
+      const accessToken = session.tokens?.accessToken?.toString();
+
+      if (!accessToken) {
+        throw new Error("The signed-in session has no access token.");
+      }
+
       const response = await fetch(SUBSCRIPTION_API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
         body: JSON.stringify({
           type: subscriptionType,
           durationMonths: Number(subscriptionDuration),
