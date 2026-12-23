@@ -2,6 +2,7 @@ import React from "react";
 import Vision from "./Vision";
 import Approch from "./Approch";
 import SubscriptionDetails from "./SubscriptionDetails";
+import Upload from "./Upload";
 
 const AboutUs = () => {
   return (
@@ -15,6 +16,7 @@ const AboutUs = () => {
       <Vision />
       <Approch />
       <SubscriptionDetails />
+      <Upload />
     </div>
   );
 };
