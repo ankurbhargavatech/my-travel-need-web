@@ -7,6 +7,7 @@ import Services from "./pages/Services";
 import NewsAndEvents from "./pages/NewsAndEvents";
 import Sellers from "./pages/Sellers";
 import CarDetails from "./pages/CarDetails";
+import PWAUpdatePrompt from "./components/PWAUpdatePrompt";
 
 import '@aws-amplify/ui-react/styles.css';
 
@@ -28,8 +29,8 @@ const SellerOnlyRoute = () => {
 
 export default function App() {
   return (
-    
-       <>
+    <>
+      <PWAUpdatePrompt />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -42,10 +43,6 @@ export default function App() {
         </Routes>
       </BrowserRouter>
     </>
-
-
-      
-    
   );
 }
 
