@@ -12,7 +12,7 @@ const BuildShopServices = () => (
       icon={
         <SiCoronaengine className="mx-auto text-green-500" size={48} />
       }
-      title="Car Modifications"
+      title="Wheel Modifications"
     />
     <ServiceCards
       icon={

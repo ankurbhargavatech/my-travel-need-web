@@ -18,7 +18,7 @@ const EssentialsServices = () => (
     />
     <ServiceCards
       icon={<MdDesignServices className="mx-auto text-green-500" size={48} />}
-      title="Cars Services"
+      title="Wheel Services"
     />
     <ServiceCards
       icon={<IoSettings className="mx-auto text-green-500" size={48} />}

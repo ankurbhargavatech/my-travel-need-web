@@ -2,7 +2,9 @@ import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import { useAuthenticator } from "@aws-amplify/ui-react";
 import Home from "./pages/Home";
 import About from "./pages/About";
-import Cars from "./pages/Cars";
+import Wheels from "./pages/Wheels";
+import UsedCars from "./components/Wheels/UsedCars";
+import NewCars from "./components/Wheels/NewCars";
 import Services from "./pages/Services";
 import EssentialsServices from "./components/Services/EssentialsServices";
 import BuildShopServices from "./components/Services/BuildShopServices";
@@ -13,7 +15,7 @@ import Events from "./components/NewsAndEvents/Events/Events";
 import Community from "./components/NewsAndEvents/Community";
 import Sellers from "./pages/Sellers";
 import MyProfile from "./pages/MyProfile.jsx";
-import CarDetails from "./pages/CarDetails";
+import WheelDetails from "./pages/WheelDetails";
 import FooterInfoPage from "./pages/FooterInfoPage";
 import PWAUpdatePrompt from "./components/PWAUpdatePrompt";
 
@@ -61,8 +63,14 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="/cars" element={<Cars />} />
-          <Route path="/cars/:id" element={<CarDetails />} />
+          <Route path="/wheels" element={<Wheels />}>
+            <Route index element={<Navigate to="usedcars" replace />} />
+            <Route path="usedcars" element={<UsedCars />} />
+            <Route path="newcars" element={<NewCars />} />
+          </Route>
+          <Route path="/wheels/:id" element={<WheelDetails />} />
+          <Route path="/cars" element={<Navigate to="/wheels" replace />} />
+          <Route path="/cars/:id" element={<WheelDetails />} />
           <Route path="/services" element={<Services />}>
             <Route index element={<Navigate to="essentials" replace />} />
             <Route path="essentials" element={<EssentialsServices />} />

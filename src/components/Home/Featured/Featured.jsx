@@ -1,11 +1,10 @@
-import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import FeatureCard from "./FeatureCard";
 
 const Featured = () => {
-  const carsData = [
+  const wheelsData = [
     {
       id: 0,
       img: "/src/assets/img/car1.png",
@@ -85,7 +84,7 @@ const Featured = () => {
   return (
     <div className=" container mt-14">
       <h1 className=" font-bold text-4xl text-center">
-        Featured <span className=" text-primary">Cars</span>
+        Featured <span className=" text-primary">Wheels</span>
       </h1>
 
       <p className=" text-center">
@@ -95,7 +94,7 @@ const Featured = () => {
 
       <div className=" mt-8">
         <Slider {...settings}>
-          {carsData.map((item) => (
+          {wheelsData.map((item) => (
             <FeatureCard
               key={item.id}
               img={item.img}

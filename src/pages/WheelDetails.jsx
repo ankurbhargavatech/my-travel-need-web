@@ -3,12 +3,11 @@
 
 
 
-import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { Link } from "react-router-dom";
 
-const CarDetails = () => {
+const WheelDetails = () => {
 
    let id=0;
       let img= "/src/assets/img/car1.png";
@@ -22,16 +21,16 @@ const CarDetails = () => {
     <div className=" container pt-24">
       <div>
         <h1 className=" font-bold text-4xl text-center">
-          Car  <span className=" text-primary">Details</span>
+          Wheel <span className=" text-primary">Details</span>
         </h1>
       </div>
 
         
 <Link
-          to="/cars"
+          to="/wheels"
           className=" bg-secondary text-white text-base md:text-lg px-2 md:px-3 py-1 rounded-md hover:bg-primary transition duration-200 ease-linear"
         >
-          Back to cars
+          Back to wheels
         </Link>
 <img  alt="img" />
       <h1 className=" font-bold text-xl pl-5 text-primary">jkljljljljljk</h1>
@@ -185,7 +184,7 @@ const CarDetails = () => {
   );
 };
 
-export default CarDetails;
+export default WheelDetails;
 
 
 

@@ -1,4 +1,3 @@
-import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -78,7 +77,7 @@ const Events = () => {
   return (
     <div className=" container mt-14">
       <h1 className=" font-bold text-4xl text-center">
-        Cars <span className=" text-primary">Events</span>
+        Wheels <span className=" text-primary">Events</span>
       </h1>
 
       <p className=" text-center">

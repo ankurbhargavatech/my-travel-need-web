@@ -1,19 +1,18 @@
-import React from "react";
 import Navbar from "../components/Navbar";
-import OurCars from "../components/Cars/OurCars";
+import OurWheels from "../components/Wheels/OurWheels";
 import Footer from "../components/Footer";
 
-const Cars = () => {
+const Wheels = () => {
   return (
     <>
       <Navbar />
-      <OurCars />
+      <OurWheels />
       <Footer />
     </>
   );
 };
 
-export default Cars;
+export default Wheels;
 
 
 

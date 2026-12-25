@@ -1,4 +1,3 @@
-import React from "react";
 import img from "../../../assets/img/hero.jpg";
 
 const Hero = () => {
@@ -11,7 +10,7 @@ const Hero = () => {
             Find Your Perfect Ride Today
           </h1>
           <p className=" text-lg lg:text-2xl font-medium">
-            Over 1000+ New Cars Available Here
+            Over 1000+ New Wheels Available Here
           </p>
           <p className=" text-sm lg:text-base">
             Lorem ipsum dolor sit amet, consectetur adipisicing elit. A aperiam
@@ -24,7 +23,7 @@ const Hero = () => {
               Explore More
             </button>
             <button className="border-2 border-primary py-1 px-4 rounded-md hover:bg-primary transition duration-200 ease-linear">
-              See Cars
+              See Wheels
             </button>
             <button className="border-2 border-primary py-1 px-4 rounded-md hover:bg-primary transition duration-200 ease-linear">
               See Bikes
