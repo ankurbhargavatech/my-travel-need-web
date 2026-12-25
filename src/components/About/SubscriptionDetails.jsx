@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuthenticator } from "@aws-amplify/ui-react";
 import { fetchAuthSession } from "aws-amplify/auth";
-
-const SUBSCRIPTION_API_URL =
-  "https://044arcc5f6.execute-api.ap-south-1.amazonaws.com/Devtest/api/Subcriptions";
+import { SELLER_SUBSCRIPTION_DETAILS_API_URL } from "../Sellers/sellerSubscription";
 
 const getSubscriptionRecords = (payload) => {
   const records = payload?.data ?? payload;
@@ -46,7 +44,7 @@ const SubscriptionDetails = () => {
           throw new Error("The signed-in session has no access token.");
         }
 
-        const response = await fetch(SUBSCRIPTION_API_URL, {
+        const response = await fetch(SELLER_SUBSCRIPTION_DETAILS_API_URL, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },

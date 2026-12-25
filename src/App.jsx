@@ -21,24 +21,6 @@ import PWAUpdatePrompt from "./components/PWAUpdatePrompt";
 
 import '@aws-amplify/ui-react/styles.css';
 
-const SellerOnlyRoute = () => {
-  const { authStatus } = useAuthenticator();
-
-  if (authStatus === "configuring") {
-    return <div>Loading...</div>;
-  }
-
-  return authStatus === "authenticated" ? (
-    <Sellers />
-  ) : (
-    <Navigate
-      to="/"
-      replace
-      state={{ showAuthDialog: true, redirectTo: "/sellers" }}
-    />
-  );
-};
-
 const MyProfileRoute = () => {
   const { authStatus } = useAuthenticator();
 
@@ -76,7 +58,7 @@ export default function App() {
             <Route path="essentials" element={<EssentialsServices />} />
             <Route path="build-shop" element={<BuildShopServices />} />
           </Route>
-          <Route path="/sellers" element={<SellerOnlyRoute />} />
+          <Route path="/sellers" element={<Sellers />} />
           <Route path="/my-profile" element={<MyProfileRoute />} />
           <Route path="/latest" element={<Latest />}>
             <Route index element={<Navigate to="news-media" replace />} />
