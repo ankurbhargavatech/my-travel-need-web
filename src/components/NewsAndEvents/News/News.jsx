@@ -78,7 +78,7 @@ const News = () => {
   return (
     <div className=" container my-10">
       <h1 className=" font-bold text-4xl text-center">
-        Cars <span className=" text-primary">News</span>
+        <span className="text-primary">News and Media</span>
       </h1>
 
       <p className=" text-center">

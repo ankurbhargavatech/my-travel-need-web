@@ -2,14 +2,45 @@ import { useEffect, useRef, useState } from "react";
 import { GiSteeringWheel } from "react-icons/gi";
 import { AiOutlineClose } from "react-icons/ai";
 import { RiMenuUnfoldFill } from "react-icons/ri";
-import { Link } from "react-router-dom";
-import { Authenticator, useAuthenticator } from "@aws-amplify/ui-react";
+import { FaRegCircleUser } from "react-icons/fa6";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import {
+  Authenticator,
+  ThemeProvider,
+  useAuthenticator,
+} from "@aws-amplify/ui-react";
+import { navigationItems } from "../navigation";
+
+const authTheme = {
+  name: "mymotormart-auth-theme",
+  tokens: {
+    colors: {
+      brand: {
+        primary: {
+          10: { value: "#fff4e8" },
+          20: { value: "#ffe8d1" },
+          40: { value: "#ffd1a3" },
+          60: { value: "#ffac66" },
+          80: { value: "#FF7A00" },
+          90: { value: "#e66e00" },
+          100: { value: "#cc6200" },
+        },
+      },
+      font: {
+        primary: { value: "#2E2E2E" },
+        secondary: { value: "#4B5563" },
+      },
+    },
+  },
+};
 
 const Navbar = () => {
   const [menu, setMenu] = useState(false);
   const [isAuthDialogOpen, setIsAuthDialogOpen] = useState(false);
   const authDialogRef = useRef(null);
   const { authStatus, route, user, signOut } = useAuthenticator();
+  const location = useLocation();
+  const navigate = useNavigate();
   const isAuthenticated = authStatus === "authenticated";
 
   useEffect(() => {
@@ -23,10 +54,19 @@ const Navbar = () => {
   }, [isAuthDialogOpen]);
 
   useEffect(() => {
+    if (location.state?.showAuthDialog) {
+      setIsAuthDialogOpen(true);
+    }
+  }, [location.state]);
+
+  useEffect(() => {
     if (route === "authenticated") {
       setIsAuthDialogOpen(false);
+      if (location.state?.redirectTo) {
+        navigate(location.state.redirectTo, { replace: true, state: null });
+      }
     }
-  }, [route]);
+  }, [route, location.state, navigate]);
 
   const handleChange = () => {
     setMenu(!menu);
@@ -48,48 +88,26 @@ const Navbar = () => {
           </Link>
         </div>
 
-        <div className=" hidden md:flex items-center gap-8 font-medium text-xl">
-          <Link
-            to="/"
-            className=" hover:text-primary transition duration-200 ease-linear"
-          >
-            Home
-          </Link>
-          <Link
-            to="/cars"
-            className=" hover:text-primary transition duration-200 ease-linear"
-          >
-            Our Cars
-          </Link>
-          <Link
-            to="/services"
-            className=" hover:text-primary transition duration-200 ease-linear"
-          >
-            Services
-          </Link>
-          {isAuthenticated && (
-            <Link
-              to="/sellers"
-              className=" hover:text-primary transition duration-200 ease-linear"
-            >
-              Sellers
-            </Link>
-          )}
-          <Link
-            to="/newsandevents"
-            className=" hover:text-primary transition duration-200 ease-linear"
-          >
-            News And Events
-          </Link>
-          <Link
-            to="/about"
-            className=" hover:text-primary transition duration-200 ease-linear"
-          >
-            About Us
-          </Link>
+        <div className="hidden md:flex items-center gap-5 font-medium text-lg">
+          {navigationItems.map((item) => (
+            <div key={item.label} className="py-2">
+              <Link
+                to={item.path}
+                className="hover:text-primary transition duration-200 ease-linear"
+              >
+                {item.label}
+              </Link>
+            </div>
+          ))}
           {isAuthenticated ? (
             <div className="flex items-center gap-3 text-base">
-              <span>Welcome, {user?.username}</span>
+              <Link
+                to="/my-profile"
+                className="flex items-center gap-2 transition duration-200 ease-linear hover:text-primary"
+              >
+                <FaRegCircleUser size={20} aria-hidden="true" />
+                <span>{user?.username || "My Profile"}</span>
+              </Link>
               <button
                 className="border-2 border-primary text-lg px-4 rounded-md hover:bg-primary transition duration-200 ease-linear"
                 onClick={signOut}
@@ -99,10 +117,12 @@ const Navbar = () => {
             </div>
           ) : (
             <button
-              className="hidden lg:flex border-2 border-primary text-lg px-4 rounded-md hover:bg-primary transition duration-200 ease-linear"
+              type="button"
               onClick={openAuthDialog}
+              className="flex items-center gap-2 transition duration-200 ease-linear hover:text-primary"
             >
-              Sign In
+              <FaRegCircleUser size={20} aria-hidden="true" />
+              <span>Guest</span>
             </button>
           )}
         </div>
@@ -119,61 +139,45 @@ const Navbar = () => {
       {/* responsive section  */}
       <div
         className={`${menu ? "translate-x-0" : "-translate-x-full"}
-       md:hidden flex flex-col absolute bg-secondary text-white left-0 top-16 font-semibold text-2xl text-center pt-8 pb-4 gap-8 w-3/4 h-fit rounded-br-xl transition-transform duration-300`}
+       md:hidden flex flex-col absolute bg-secondary text-white left-0 top-16 font-semibold text-lg text-center pt-6 pb-4 gap-3 w-3/4 max-h-[80vh] overflow-y-auto rounded-br-xl transition-transform duration-300`}
       >
-        <Link
-          to="/"
-          className=" hover:text-primary transition duration-200 ease-linear"
-        >
-          Home
-        </Link>
-        <Link
-          to="/about"
-          className=" hover:text-primary transition duration-200 ease-linear"
-        >
-          About Us
-        </Link>
-        <Link
-          to="/cars"
-          className=" hover:text-primary transition duration-200 ease-linear"
-        >
-          Our Cars
-        </Link>
-        <Link
-          to="/services"
-          className=" hover:text-primary transition duration-200 ease-linear"
-        >
-          Services
-        </Link>
-        {isAuthenticated && (
+        {navigationItems.map((item) => (
           <Link
-            to="/sellers"
-            className=" hover:text-primary transition duration-200 ease-linear"
+            key={item.label}
+            to={item.path}
+            onClick={() => setMenu(false)}
+            className="hover:text-primary transition duration-200 ease-linear"
           >
-            Sellers
+            {item.label}
           </Link>
-        )}
-        <Link
-          to="/newsandevents"
-          className=" hover:text-primary transition duration-200 ease-linear"
-        >
-          News And Events
-        </Link>
+        ))}
 
-        <div>
+        <div className="flex flex-col items-center gap-3">
           {isAuthenticated ? (
+            <Link
+              to="/my-profile"
+              onClick={() => setMenu(false)}
+              className="flex items-center gap-2 transition duration-200 ease-linear hover:text-primary"
+            >
+              <FaRegCircleUser size={20} aria-hidden="true" />
+              <span>{user?.username || "My Profile"}</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={openAuthDialog}
+              className="flex items-center gap-2 transition duration-200 ease-linear hover:text-primary"
+            >
+              <FaRegCircleUser size={20} aria-hidden="true" />
+              <span>Guest</span>
+            </button>
+          )}
+          {isAuthenticated && (
             <button
               className="border-2 border-primary py-1 px-4 rounded-md"
               onClick={signOut}
             >
               Sign Out
-            </button>
-          ) : (
-            <button
-              className="border-2 border-primary py-1 px-4 rounded-md"
-              onClick={openAuthDialog}
-            >
-              Sign In
             </button>
           )}
         </div>
@@ -201,11 +205,14 @@ const Navbar = () => {
             &times;
           </button>
         </div>
-        <div className="px-4 pb-4">
-          <Authenticator
-            loginMechanisms={[ "email"]}
-            signUpAttributes={["email", "phone_number"]}
-          />
+        <div className="authenticator-theme px-4 pb-4">
+          <ThemeProvider theme={authTheme}>
+            <Authenticator
+              initialState="signIn"
+              loginMechanisms={["email"]}
+              signUpAttributes={["email", "phone_number"]}
+            />
+          </ThemeProvider>
         </div>
       </dialog>
     </header>

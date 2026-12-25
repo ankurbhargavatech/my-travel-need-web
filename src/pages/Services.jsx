@@ -1,4 +1,4 @@
-import React from "react";
+import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import OurServices from "../components/Services/OurServices";
@@ -8,6 +8,7 @@ const Services = () => {
     <>
       <Navbar />
       <OurServices />
+      <Outlet />
       <Footer />
     </>
   );

@@ -1,48 +1,38 @@
-import React from "react";
-import { GiCarWheel } from "react-icons/gi";
-import { SiGoogleearthengine } from "react-icons/si";
-import { MdDesignServices } from "react-icons/md";
-import { IoSettings } from "react-icons/io5";
-import { FaCar } from "react-icons/fa";
-import { SiCoronaengine } from "react-icons/si";
-import ServiceCards from "./ServiceCards";
+import { NavLink } from "react-router-dom";
+import { FaShoppingCart, FaTools } from "react-icons/fa";
 
-const OurServices = () => {
-  const icon1 = <GiCarWheel className=" text-green-500 mx-auto" size={48} />;
-  const icon2 = (
-    <SiGoogleearthengine className=" text-green-500 mx-auto" size={48} />
-  );
-  const icon3 = (
-    <MdDesignServices className=" text-green-500 mx-auto" size={48} />
-  );
+const serviceSections = [
+  { label: "Essentials", path: "essentials", Icon: FaTools },
+  { label: "Build & Shop", path: "build-shop", Icon: FaShoppingCart },
+];
 
-  const icon4 = <IoSettings className=" text-green-500 mx-auto" size={48} />;
-  const icon5 = <FaCar className=" text-green-500 mx-auto" size={48} />;
-  const icon6 = (
-    <SiCoronaengine className=" text-green-500 mx-auto" size={48} />
-  );
-
-  return (
-    <div className="container pt-24">
-      <div>
-        <h1 className=" font-bold text-4xl text-center">
-          Our <span className=" text-primary">Services</span>
-        </h1>
-      </div>
-
-      <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-10 gap-5">
-        <ServiceCards icon={icon1} title="Loans" />
-        <ServiceCards icon={icon2} title="Insurance" />
-        <ServiceCards icon={icon3} title="Cars Services" />
-        <ServiceCards icon={icon4} title="RTO Services" />
-        <ServiceCards icon={icon5} title="Body Service" />
-        <ServiceCards icon={icon6} title="Car Modifications" />
-        <ServiceCards icon={icon6} title="Find Dealers" />
-        <ServiceCards icon={icon6} title="XYZ" />
-        <ServiceCards icon={icon6} title="ABC" />
-      </div>
-    </div>
-  );
-};
+const OurServices = () => (
+  <div className="container pt-24">
+    <h1 className="text-center text-4xl font-bold">
+      Our <span className="text-primary">Services</span>
+    </h1>
+    <nav
+      aria-label="Service sections"
+      className="mt-8 grid grid-cols-2 gap-4"
+    >
+      {serviceSections.map(({ label, path, Icon }) => (
+        <NavLink
+          key={path}
+          to={`/services/${path}`}
+          className={({ isActive }) =>
+            `flex flex-col items-center justify-center gap-2 rounded-lg px-3 py-4 text-center transition ${
+              isActive
+                ? "bg-primary text-white"
+                : "bg-gray-100 text-secondary hover:bg-gray-200"
+            }`
+          }
+        >
+          <Icon size={24} aria-hidden="true" />
+          <span>{label}</span>
+        </NavLink>
+      ))}
+    </nav>
+  </div>
+);
 
 export default OurServices;

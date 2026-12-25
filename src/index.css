@@ -11,3 +11,23 @@ body {
 .slick-slide>div {
     margin: 0 10px;
 }
+
+.authenticator-theme .amplify-button--primary {
+    background-color: #FF7A00 !important;
+    border-color: #FF7A00 !important;
+    color: #FFFFFF !important;
+}
+
+.authenticator-theme .amplify-button--primary:hover {
+    background-color: #E66E00 !important;
+    border-color: #E66E00 !important;
+}
+
+.authenticator-theme .amplify-tabs-item[aria-selected="true"] {
+    border-color: #FF7A00 !important;
+    color: #FF7A00 !important;
+}
+
+.authenticator-theme .amplify-link {
+    color: #CC6200 !important;
+}
